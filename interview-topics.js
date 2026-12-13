@@ -81,8 +81,8 @@ const interviewTopics = {
             smallSummary: "JDK, JRE, JIT, Garbage Collection, ClassLoader, Garbage Collection",
             summary: `
                 <strong>JVM</strong>: Java Virtual Machine, responsible for running Java bytecode. <br>
-                <strong>JDK</strong>: Java Development Kit, includes the JRE and development tools. <br>
                 <strong>JRE</strong>: Java Runtime Environment, includes the JVM and libraries to run Java applications. <br>
+                <strong>JDK</strong>: Java Development Kit, includes the JRE and development tools. <br>
                 <br>
                 <strong>JVM Memory Structure: </strong><br>
                 - Heap: Stores objects and class instances. <br>
@@ -126,40 +126,196 @@ const interviewTopics = {
             `,
             questions: [
                 {
+                    question: "Explain important methods of <strong>CompletableFuture</strong> class.",
+                    answerHtml: `
+                        <strong>thenApply()</strong>: Transforms the result of a CompletableFuture when it completes. <br>
+                        <strong>thenAccept()</strong>: Consumes the result of a CompletableFuture when it completes, without returning a new value. <br>
+                        <strong>thenRun()</strong>: Executes a Runnable when the CompletableFuture completes, without consuming the result. <br>
+                        <strong>thenCombine()</strong>: Combines the results of two CompletableFutures when both complete. <br>
+                        <strong>thenCompose()</strong>: Chains two CompletableFutures, where the second depends on the result of the first. <br>
+                        <strong>exceptionally()</strong>: Handles exceptions that occur during the execution of a CompletableFuture. <br>
+                    `
+                },
+                {
                     question: "What is the difference between a thread and a process?",
                     answerHtml: "A process is an independent program in execution, while a thread is a lightweight unit of execution within a process. Threads share the same memory space, while processes have separate memory spaces."
+                },
+                {
+                    question: "What is the difference between Future and CompletableFuture in Java?",
+                    answerHtml: "Future represents the result of an asynchronous computation and allows for blocking to retrieve the result, while CompletableFuture provides a more flexible and non-blocking approach, allowing for chaining and combining multiple futures."
                 }
             ]
         },
+        {
+            title: "SOLID Principles",
+            smallSummary: "Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion",
+            summary: `
+                <strong>Single Responsibility Principle (SRP)</strong>: A class should have only one reason to change, meaning it should have only one responsibility. <br>
+                <strong>Open/Closed Principle (OCP)</strong>: Software entities (classes, modules, functions, etc.) should be open for extension but closed for modification. <br>
+                <strong>Liskov Substitution Principle (LSP)</strong>: Objects of a superclass should be replaceable with objects of a subclass without affecting the correctness of the program. <br>
+                <strong>Interface Segregation Principle (ISP)</strong>: Clients should not be forced to depend on interfaces they do not use. Instead, multiple specific interfaces are preferred over a single general-purpose interface. <br>
+                <strong>Dependency Inversion Principle (DIP)</strong>: High-level modules should not depend on low-level modules. Both should depend on abstractions. Abstractions should not depend on details. Details should depend on abstractions. <br>
+            `,
+            questions: [
+                {
+                    question: "Name a real-world example of the Single Responsibility Principle.",
+                    answerHtml: "A class that handles user authentication should not also handle user profile management. Each class should have a single responsibility."
+                },
+                {
+                    question: "Name a real-world example of the Open/Closed Principle.",
+                    answerHtml: "A payment processing system that allows adding new payment methods (like credit card, PayPal, etc.) without modifying the existing code for other payment methods."
+                },
+                {
+                    question: "Name a real-world example of the Liskov Substitution Principle.",
+                    answerHtml: "If you have a class Bird and a subclass Penguin, you should be able to replace Bird with Penguin without affecting the behavior of the program, as long as Penguin adheres to the expected behavior of Bird."
+                },
+                {
+                    question: "Name a real-world example of the Interface Segregation Principle.",
+                    answerHtml: "A printer interface that has separate methods for printing, scanning, and faxing. A simple printer class should not be forced to implement methods for scanning and faxing if it only supports printing."
+                },
+                {
+                    question: "Name a real-world example of the Dependency Inversion Principle.",
+                    answerHtml: "A high-level module for processing orders should depend on an abstract interface for payment processing, rather than a concrete implementation of a specific payment method. This allows for flexibility in changing payment methods without modifying the order processing code."
+                }
+            ]
+        }
     ],
     Springboot: [
         {
-            title: "Spring IoC e Dependency Injection",
-            summary: "Spring gerencia a criação e injeção de dependências através do container IoC.",
-
+            title: "Spring Boot Fundamentals",
+            smallSummary: "What is Spring Boot, Auto Configuration, Starters, Controller Inversion, Dependency Injection, Annotation-based, Bean Lifecycle, Cache",
+            summary: `
+                <strong>Spring Boot</strong>: A framework that simplifies the development of Spring applications by providing default configurations and reducing boilerplate code. <br>
+                <strong>Auto Configuration</strong>: Automatically configures your Spring application based on the dependencies you have added to the project. <br>
+                <strong>Starters</strong>: Predefined sets of dependencies that simplify the setup of common functionalities in a Spring Boot application. <br>
+                <strong>Controller Inversion</strong>: A design principle where the control of the flow of a program is inverted, allowing for more flexible and decoupled code. <br>
+                <strong>Dependency Injection</strong>: A design pattern that allows for the injection of dependencies into a class, promoting loose coupling and easier testing. <br>
+                <strong>Annotation-based</strong>: Spring Boot uses annotations to configure and manage beans, making it easier to define and customize application behavior. <br>
+                <strong>Bean Lifecycle</strong>: The lifecycle of a Spring bean includes instantiation, dependency injection, initialization, and destruction. <br>
+                <strong>Cache</strong>: Spring Boot provides caching support to improve application performance by storing frequently accessed data in memory. <br>
+            `,
             questions: [
                 {
-                    question: "O que é Inversão de Controle (IoC)?",
-                    answerHtml: "É o princípio onde o framework controla a criação e gerenciamento dos objetos."
+                    question: "What is the difference between Spring framework and Spring Boot?",
+                    answerHtml: "Spring Boot is a framework that simplifies the development of Spring applications by providing default configurations and reducing boilerplate code, while the Spring framework is a comprehensive programming and configuration model for Java applications."
                 },
                 {
-                    question: "Qual a diferença entre @Component e @Service?",
-                    answerHtml: "Ambos registram beans, mas @Service possui semântica específica para camada de negócio."
+                    question: "What happens during the Spring Boot application startup?",
+                    answerHtml: "During the Spring Boot application startup, the application context is created, beans are instantiated and injected, auto-configuration is applied based on the dependencies, and the application is ready to handle requests."
+                },
+                {
+                    question: "How dependency injection works in Spring Boot?",
+                    answerHtml: "Dependency injection in Spring Boot works by using annotations such as @Autowired to automatically inject dependencies into a class. The Spring container manages the lifecycle of beans and resolves dependencies based on the configuration and annotations."
+                },
+                {
+                    question: "What is the difference between @Component and @Service?",
+                    answerHtml: "Both register beans, but @Service has specific semantics for the business layer."
+                },
+                {
+                    question: "How the Auto Configuration works internally in Spring Boot?",
+                    answerHtml: "Auto Configuration in Spring Boot works by scanning the classpath for specific dependencies and applying default configurations based on those dependencies. It uses conditional annotations to determine which configurations to apply, allowing for a flexible and customizable application setup."
+                },
+                {
+                    question: "Explain the complete lifecycle of a Spring Bean.",
+                    answerHtml: "The lifecycle of a Spring bean includes instantiation, dependency injection, initialization, and destruction. The bean is created by the Spring container, dependencies are injected, initialization methods are called, and finally, the bean is destroyed when the application context is closed."
                 }
             ]
         },
         {
-            title: "Spring Boot Starter",
-            summary: "Os Starters simplificam a configuração de dependências para funcionalidades específicas.",
-
+            title: "RESTful APIs",
+            smallSummary: "What are RESTful APIs?, Main annotations, Request Mapping, ResponseEntity, Exception Handling, HATEOAS, Validation, Actuators",
+            summary: `
+                <strong>RESTful APIs</strong>: Representational State Transfer (REST) is an architectural style for designing networked applications. RESTful APIs use HTTP methods to perform CRUD operations on resources. <br>
+                <strong>Main Annotations</strong>: @RestController, @RequestMapping, @GetMapping, @PostMapping, @PutMapping, @DeleteMapping. <br>
+                <strong>Request Mapping</strong>: Maps HTTP requests to handler methods in a controller. <br>
+                <strong>ResponseEntity</strong>: Represents the entire HTTP response, including status code, headers, and body. <br>
+                <strong>Exception Handling</strong>: Spring Boot provides mechanisms for handling exceptions and returning appropriate HTTP responses. <br>
+                <strong>HATEOAS</strong>: Hypermedia as the Engine of Application State, a constraint of REST that allows clients to navigate the API through hyperlinks provided in responses. <br>
+                <strong>Validation</strong>: Spring Boot provides mechanisms for validating input data and returning appropriate HTTP responses. <br>
+                <strong>Actuators</strong>: Spring Boot Actuator provides production-ready features for monitoring and managing applications, such as health checks, metrics, and environment information. <br>
+            `,
             questions: [
                 {
-                    question: "O que é um Spring Boot Starter?",
-                    answerHtml: "É um conjunto pré-configurado de dependências para um determinado recurso."
+                    question: "What are APIs REST stateless?",  
+                    answerHtml: "REST APIs are stateless, meaning that each request from a client to the server must contain all the information needed to understand and process the request. The server does not store any client context between requests."
+                }
+            ]
+        },
+        {
+            title: "Spring Data JPA",
+            smallSummary: "What is Spring Data JPA?, Hibernate, Lazy vs Eager Loading, N+1 Problem, Transactions",
+            summary: `
+                <strong>Spring Data JPA</strong>: A part of the Spring Data project that simplifies the implementation of JPA-based repositories. <br>
+                <strong>Hibernate</strong>: An ORM framework that implements JPA and provides additional features for database interaction. <br>
+                <strong>Lazy vs Eager Loading</strong>: Lazy loading defers the loading of related entities until they are accessed, while eager loading loads related entities immediately. <br>
+                <strong>N+1 Problem</strong>: A performance issue that occurs when executing a query for each related entity, leading to multiple database queries. <br>
+                <strong>Transactions</strong>: A mechanism to ensure data consistency and integrity by grouping multiple database operations into a single unit of work. <br>
+            `,
+            questions: [
+                {
+                    question: "What is Spring Data JPA?",
+                    answerHtml: "Spring Data JPA is a part of the Spring Data project that simplifies the implementation of JPA-based repositories."
                 },
                 {
-                    question: "Qual o benefício dos Starters?",
-                    answerHtml: "Reduzir configuração manual e facilitar a padronização do projeto."
+                    question: "Describe JPQL and its advantages.",
+                    answerHtml: "JPQL (Java Persistence Query Language) is a query language used to perform database operations on JPA entities. It allows for database-agnostic queries and supports object-oriented concepts."
+                },
+                {
+                    question: "How to avoid the N+1 problem in JPA?",
+                    answerHtml: "Use JOIN FETCH in JPQL queries or configure entity relationships with FetchType.EAGER to load related entities in a single query."
+                },
+                {
+                    question: "What is dirty checking in JPA?",
+                    answerHtml: "Dirty checking is a mechanism in JPA that automatically detects changes made to managed entities and synchronizes those changes with the database during the transaction commit."
+                },
+                {
+                    question: "When do we use DTOs instead of entities in Spring Data JPA?",
+                    answerHtml: "DTOs (Data Transfer Objects) are used to transfer data between layers of an application, especially when you want to avoid exposing the internal structure of entities or when you need to aggregate data from multiple sources."
+                },
+                {
+                    question: "Why does internal call break @Transactional in Spring Boot?",
+                    answerHtml: "Internal calls to methods annotated with @Transactional do not go through the Spring proxy, which means that the transaction management is not applied. To ensure that @Transactional works, the method should be called from an external bean or use self-injection."
+                }
+            ]
+        },
+        {
+            title: "Spring Security",
+            smallSummary: "What is Spring Security?, Authentication, Authorization, JWT, OAuth2, CSRF Protection, Profiles",
+            summary: `
+                <strong>Spring Security</strong>: A comprehensive security framework for Java applications, providing authentication and authorization capabilities. <br>
+                <strong>Authentication</strong>: The process of verifying the identity of a user or system. <br>
+                <strong>Authorization</strong>: The process of determining what resources a user can access. <br>
+                <strong>JWT</strong>: JSON Web Tokens are an open standard for creating tokens that can be used to authenticate users across different systems. <br>
+                <strong>OAuth2</strong>: An open standard for authorization that allows third-party applications to obtain limited access to an HTTP service. <br>
+                <strong>CSRF Protection</strong>: Measures to prevent Cross-Site Request Forgery attacks by ensuring that requests are coming from the same origin. <br>
+                <strong>Profiles</strong>: A way to group configuration settings in Spring applications, allowing for different configurations based on the environment. <br>
+            `,
+            questions: [
+                {
+                    question: "What is Spring Security?",
+                    answerHtml: "Spring Security is a comprehensive security framework for Java applications, providing authentication and authorization capabilities."
+                }
+            ]   
+        },
+        {
+            title: "Advanced Topics",
+            smallSummary: "AOP, Microservices, Spring Cloud, Circuit Breaker, Service Discovery, Load Balancing",
+            summary: `
+                <strong>AOP</strong>: Aspect-Oriented Programming is a programming paradigm that allows for the separation of cross-cutting concerns, such as logging and security, from the main business logic. <br>
+                <strong>Microservices</strong>: An architectural style that structures an application as a collection of small, loosely coupled services that can be developed, deployed, and scaled independently. <br>
+                <strong>Spring Cloud</strong>: A set of tools and frameworks for building cloud-native applications, providing features such as service discovery, configuration management, and circuit breakers. <br>
+                <strong>Circuit Breaker</strong>: A design pattern that prevents a service from being overwhelmed by requests when it is experiencing failures, allowing it to recover gracefully. <br>
+                <strong>Service Discovery</strong>: A mechanism that allows services to find and communicate with each other in a distributed system. <br>
+                <strong>Load Balancing</strong>: The process of distributing incoming network traffic across multiple servers to ensure high availability and reliability. <br>
+            `,
+            questions: [
+                {
+                    question: "What is AOP in Spring?",
+                    answerHtml: "AOP (Aspect-Oriented Programming) is a programming paradigm that allows for the separation of cross-cutting concerns, such as logging and security, from the main business logic."
+                },
+                {
+                    question: "What is the difference between Monolithic and Microservices architecture?",
+                    answerHtml: "Monolithic architecture is a single, tightly coupled application, while microservices architecture is a collection of small, loosely coupled services that can be developed, deployed, and scaled independently."
                 }
             ]
         }

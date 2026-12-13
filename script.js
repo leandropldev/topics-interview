@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <h2>${topic.title}</h2>
             <p class="topic-summary">${topic.summary}</p>
 
-            <h3>Questions</h3>
+            <h3>Most Asked Questions</h3>
         `;
 
         topic.questions.forEach(item => {
