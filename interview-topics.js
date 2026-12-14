@@ -323,32 +323,122 @@ const interviewTopics = {
 
     Angular: [
         {
-            title: "Components",
-            summary: "Componentes são os principais blocos de construção de uma aplicação Angular.",
-
+            title: "Angular Fundamentals",
+            smallSummary: "Components, Modules, Services, Dependency Injection, Directives, Pipes, Routing",
+            summary: `
+                <strong>Components</strong>: The building blocks of an Angular application, responsible for rendering the UI and handling user interactions. <br>
+                <strong>Modules</strong>: Containers for organizing related components, services, and other code in an Angular application. <br>
+                <strong>Services</strong>: Singleton objects that provide functionality and data to components, promoting code reusability and separation of concerns. <br>
+                <strong>Dependency Injection</strong>: A design pattern that allows for the injection of dependencies into a class, promoting loose coupling and easier testing. <br>
+                <strong>Directives</strong>: Instructions in the DOM that modify the behavior or appearance of elements. <br>
+                <strong>Pipes</strong>: Transform data in templates, allowing for formatting and manipulation of values. <br>
+            `,
             questions: [
                 {
-                    question: "O que é um Component?",
-                    answerHtml: "É uma classe responsável por controlar uma parte da interface."
+                    question: "What is the difference between Angular and AngularJS?",
+                    answerHtml: "Angular is a complete rewrite of AngularJS, with improved performance, a component-based architecture, and support for modern web development practices."
                 },
                 {
-                    question: "Qual a função do decorator @Component?",
-                    answerHtml: "Ele define os metadados do componente como template e estilos."
+                    question: "What is the difference between a component and a directive in Angular?",
+                    answerHtml: "A component is a building block of an Angular application that encapsulates the UI and behavior, while a directive is an instruction in the DOM that modifies the behavior or appearance of elements."
+                },
+                {
+                    question: "What is the difference between a service and a factory in Angular?",
+                    answerHtml: "A service is a singleton object that provides functionality and data to components, while a factory is a function that returns an object or value. Services are typically used for shared functionality, while factories are used for creating new instances of objects."
                 }
             ]
         },
         {
-            title: "Dependency Injection",
-            summary: "Angular possui um mecanismo nativo de injeção de dependências para serviços.",
-
+            title: "Advanced Topics",
+            smallSummary: "RxJS, NgRx, State Management, Lazy Loading",
+            summary: `
+                <strong>RxJS</strong>: A library for reactive programming using Observables, allowing for asynchronous data streams and event handling. <br>
+                <strong>NgRx</strong>: A state management library for Angular applications, based on the Redux pattern, providing a centralized store for application state. <br>
+            `,
             questions: [
                 {
-                    question: "O que é Dependency Injection?",
-                    answerHtml: "É uma técnica para fornecer dependências sem acoplamento direto."
+                    question: "What is the difference between RxJS and NgRx?",
+                    answerHtml: "RxJS is a library for reactive programming using Observables, while NgRx is a state management library for Angular applications based on the Redux pattern."
                 },
                 {
-                    question: "Para que serve o @Injectable?",
-                    answerHtml: "Marca uma classe para ser gerenciada pelo sistema de injeção do Angular."
+                    question: "Explain the principal concepts of NgRx.",
+                    answerHtml: `
+                        <strong>Store</strong>: A centralized state container that holds the application state. <br>
+                        <strong>Actions</strong>: Events that represent something that happened in the application. <br>
+                        <strong>Reducers</strong>: Pure functions that update the state based on actions. <br>
+                        <strong>Selectors</strong>: Functions that extract specific pieces of state from the store. <br>
+                        <strong>Effects</strong>: Side effects that handle asynchronous operations and interact with external services. <br>
+                    `
+                },
+                {
+                    question: "Explain a real-world example of using NgRx in an Angular application.",
+                    answerHtml: "In an e-commerce application, NgRx can be used to manage the state of the shopping cart. Actions can be dispatched to add or remove items from the cart, and the state can be updated in a centralized store. Components can subscribe to the store to display the current cart contents and total price."
+                }
+            ]
+        }
+    ],
+    "CI/CD": [
+        {
+            title: "CI/CD Fundamentals",
+            smallSummary: "Continuous Integration, Continuous Delivery, Continuous Deployment, Pipelines, Version Control, Build Automation",
+            summary: `
+                <strong>Continuous Integration (CI)</strong>: A development practice where developers integrate code into a shared repository frequently, often multiple times a day. Each integration is verified by an automated build and tests to detect errors quickly. <br>
+                <strong>Continuous Delivery (CD)</strong>: The practice of ensuring that code changes can be released to production at any time. <br>
+                <strong>Continuous Deployment</strong>: The practice of automatically deploying all code changes to production after they have been tested.
+            `,
+            questions: [
+                {
+                    question: "What is the difference between Continuous Delivery and Continuous Deployment?",
+                    answerHtml: "Continuous Delivery ensures that code changes can be released to production at any time, while Continuous Deployment automatically deploys all code changes to production after they have been tested."
+                },
+                {
+                    question: "What are the benefits of using CI/CD?",
+                    answerHtml: "The benefits of using CI/CD include faster time-to-market, improved code quality, reduced risk of deployment failures, and increased developer productivity."
+                }
+            ]
+        },
+        {
+            title: "State Management",
+            smallSummary: "terraform.tfstate, Lifecycle, Modules, Security",
+            summary: `
+                <strong>State Management</strong>: In CI/CD, state management refers to the process of tracking and managing the state of infrastructure and applications. This includes maintaining a record of the current configuration, dependencies, and versions of components. <br>
+                <strong>terraform.tfstate</strong>: A file that stores the state of the infrastructure managed by Terraform. It is used to track changes and ensure that the desired state is maintained. <br>
+                <strong>Lifecycle</strong>: The lifecycle of a CI/CD pipeline includes stages such as build, test, deploy, and monitor. Each stage has specific tasks and responsibilities to ensure the successful delivery of software. <br>
+                <strong>Modules</strong>: Reusable components in CI/CD pipelines that encapsulate specific functionality or configurations. Modules help in maintaining consistency and reducing duplication across pipelines. <br>
+                <strong>Security</strong>: Security in CI/CD involves implementing measures to protect code, data, and infrastructure from unauthorized access and vulnerabilities. This includes secure coding practices, access controls, and regular security assessments.
+            `,
+            questions: [
+                {
+                    question: "What is the purpose of the terraform.tfstate file?",
+                    answerHtml: "The terraform.tfstate file stores the state of the infrastructure managed by Terraform. It is used to track changes and ensure that the desired state is maintained."
+                },
+                {
+                    question: "What are the key stages in a CI/CD pipeline?",
+                    answerHtml: "The key stages in a CI/CD pipeline are build, test, deploy, and monitor."
+                }
+            ]
+        }
+    ],
+    AWS: [
+        {
+            title: "AWS Fundamentals",
+            smallSummary: "VPC, Security Groups, IAM, EC2, ECS/EKS, Lambda",
+            summary: `
+                <strong>VPC</strong>: Virtual Private Cloud, a logically isolated section of the AWS cloud where you can launch AWS resources in a virtual network. <br>
+                <strong>Security Groups</strong>: Virtual firewalls that control inbound and outbound traffic for AWS resources. <br>
+                <strong>IAM</strong>: Identity and Access Management, a service that helps you securely control access to AWS resources. <br>
+                <strong>EC2</strong>: Elastic Compute Cloud, a web service that provides resizable compute capacity in the cloud. <br>
+                <strong>ECS/EKS</strong>: Elastic Container Service and Elastic Kubernetes Service, services for running and managing containerized applications. <br>
+                <strong>Lambda</strong>: A serverless compute service that lets you run code without provisioning or managing servers.
+            `,
+            questions: [
+                {
+                    question: "What is a VPC in AWS?",
+                    answerHtml: "A VPC (Virtual Private Cloud) is a logically isolated section of the AWS cloud where you can launch AWS resources in a virtual network."
+                },
+                {
+                    question: "What is the purpose of Security Groups in AWS?",
+                    answerHtml: "Security Groups act as virtual firewalls that control inbound and outbound traffic for AWS resources."
                 }
             ]
         }
